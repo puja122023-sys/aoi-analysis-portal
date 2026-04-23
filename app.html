@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enfinity Global - GIS Analysis Portal</title>
+
+    <link rel="stylesheet" href="https://js.arcgis.com/4.29/esri/themes/light/main.css">
+    
+    <link rel="stylesheet" href="app.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+    <div id="viewDiv"></div>
+
+    <div id="sidebar" class="esri-widget">
+        <div class="sidebar-header">
+            <h2>AOI Manager</h2>
+            <button id="closeBtn" title="Close Sidebar">×</button>
+        </div>
+
+        <div class="upload-section">
+            <form id="uploadForm">
+                <label for="inFile" class="field-label">
+                    Upload Shapefile (.zip):
+                </label>
+                <input type="file" id="inFile" name="file" accept=".zip" />
+            </form>
+            <div id="upload-status"></div>
+        </div>
+
+        <div class="button-group">
+            <button id="resultBtn" class="esri-button esri-button--primary">Run Spatial Analysis</button>
+            <button id="reportBtn" class="esri-button report-btn">Generate PDF Report</button>
+            <button id="clearBtn" class="esri-button esri-button--secondary">Clear All Data</button>
+        </div>
+
+        <div id="resultsList"></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
